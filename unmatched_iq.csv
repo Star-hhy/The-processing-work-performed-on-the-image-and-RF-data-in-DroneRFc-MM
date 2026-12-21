@@ -1,0 +1,10 @@
+﻿sample_id,code,target,target_id,recording,rgb_image,frame_id,rgb_time,rf_time,nominal_delta_ms,ptz_video,iq_archive,iq_member,window_idx,match_type,reason
+G1_00001,G1,DJI Air 2S,4,G1,,,,2026-04-01T13:49:04.231+08:00,,raw_data/PTZ_raw/G1.mp4,RF_raw/G1.rar,G1/frame_00001_20260401_134904_231.npz,35,unmatched,before_ptz_start
+G1_00002,G1,DJI Air 2S,4,G1,,,,2026-04-01T13:49:04.628+08:00,,raw_data/PTZ_raw/G1.mp4,RF_raw/G1.rar,G1/frame_00002_20260401_134904_628.npz,35,unmatched,before_ptz_start
+G1_00003,G1,DJI Air 2S,4,G1,,,,2026-04-01T13:49:04.828+08:00,,raw_data/PTZ_raw/G1.mp4,RF_raw/G1.rar,G1/frame_00003_20260401_134904_828.npz,35,unmatched,before_ptz_start
+G1_00004,G1,DJI Air 2S,4,G1,,,,2026-04-01T13:49:05.228+08:00,,raw_data/PTZ_raw/G1.mp4,RF_raw/G1.rar,G1/frame_00004_20260401_134905_228.npz,35,unmatched,before_ptz_start
+G1_00005,G1,DJI Air 2S,4,G1,,,,2026-04-01T13:49:05.628+08:00,,raw_data/PTZ_raw/G1.mp4,RF_raw/G1.rar,G1/frame_00005_20260401_134905_628.npz,35,unmatched,before_ptz_start
+G1_00006,G1,DJI Air 2S,4,G1,,,,2026-04-01T13:49:05.827+08:00,,raw_data/PTZ_raw/G1.mp4,RF_raw/G1.rar,G1/frame_00006_20260401_134905_827.npz,35,unmatched,before_ptz_start
+G1_00007,G1,DJI Air 2S,4,G1,,,,2026-04-01T13:49:06.230+08:00,,raw_data/PTZ_raw/G1.mp4,RF_raw/G1.rar,G1/frame_00007_20260401_134906_230.npz,35,unmatched,before_ptz_start
+G1_00008,G1,DJI Air 2S,4,G1,,,,2026-04-01T13:49:06.628+08:00,,raw_data/PTZ_raw/G1.mp4,RF_raw/G1.rar,G1/frame_00008_20260401_134906_628.npz,35,unmatched,before_ptz_start
+G1_00009,G1,DJI Air 2S,4,G1,,,,2026-04-01T13:49:06.831+08:00,,raw_data/PTZ_raw/G1.mp4,RF_raw/G1.rar,G1/frame_00009_20260401_134906_831.npz,35,unmatched,before_ptz_start

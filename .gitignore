@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.tmp
+.DS_Store
+Thumbs.db
+.venv/
+annotations_reviewed*.csv
+labels_reviewed*/
+RF_raw/
+raw_data/
+*.rar
+*.npz
+*.mp4

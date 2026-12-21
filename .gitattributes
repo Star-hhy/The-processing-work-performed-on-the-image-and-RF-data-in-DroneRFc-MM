@@ -1,0 +1,11 @@
+*.jpg binary
+*.png binary
+*.csv -text
+labels/*.txt -text
+classes.txt -text
+index.html -text
+*.py text eol=lf
+*.md text eol=lf
+*.sha256 text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf

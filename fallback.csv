@@ -1,0 +1,10 @@
+﻿sample_id,code,target,target_id,recording,rgb_image,frame_id,rgb_time,rf_time,nominal_delta_ms,ptz_video,iq_archive,iq_member,window_idx,match_type
+G1_00001,G1,DJI Air 2S,4,G1,frames/G1_00001.jpg,0,2026-04-01T13:49:07.000+08:00,2026-04-01T13:49:04.231+08:00,2769.0,raw_data/PTZ_raw/G1.mp4,RF_raw/G1.rar,G1/frame_00001_20260401_134904_231.npz,35,same_recording
+G1_00002,G1,DJI Air 2S,4,G1,frames/G1_00002.jpg,1,2026-04-01T13:49:07.040+08:00,2026-04-01T13:49:04.628+08:00,2412.0,raw_data/PTZ_raw/G1.mp4,RF_raw/G1.rar,G1/frame_00002_20260401_134904_628.npz,35,same_recording
+G1_00003,G1,DJI Air 2S,4,G1,frames/G1_00003.jpg,2,2026-04-01T13:49:07.080+08:00,2026-04-01T13:49:04.828+08:00,2252.0,raw_data/PTZ_raw/G1.mp4,RF_raw/G1.rar,G1/frame_00003_20260401_134904_828.npz,35,same_recording
+G1_00004,G1,DJI Air 2S,4,G1,frames/G1_00004.jpg,3,2026-04-01T13:49:07.120+08:00,2026-04-01T13:49:05.228+08:00,1892.0,raw_data/PTZ_raw/G1.mp4,RF_raw/G1.rar,G1/frame_00004_20260401_134905_228.npz,35,same_recording
+G1_00005,G1,DJI Air 2S,4,G1,frames/G1_00005.jpg,4,2026-04-01T13:49:07.160+08:00,2026-04-01T13:49:05.628+08:00,1532.0,raw_data/PTZ_raw/G1.mp4,RF_raw/G1.rar,G1/frame_00005_20260401_134905_628.npz,35,same_recording
+G1_00006,G1,DJI Air 2S,4,G1,frames/G1_00006.jpg,5,2026-04-01T13:49:07.200+08:00,2026-04-01T13:49:05.827+08:00,1373.0,raw_data/PTZ_raw/G1.mp4,RF_raw/G1.rar,G1/frame_00006_20260401_134905_827.npz,35,same_recording
+G1_00007,G1,DJI Air 2S,4,G1,frames/G1_00007.jpg,7,2026-04-01T13:49:07.280+08:00,2026-04-01T13:49:06.230+08:00,1050.0,raw_data/PTZ_raw/G1.mp4,RF_raw/G1.rar,G1/frame_00007_20260401_134906_230.npz,35,same_recording
+G1_00008,G1,DJI Air 2S,4,G1,frames/G1_00008.jpg,8,2026-04-01T13:49:07.320+08:00,2026-04-01T13:49:06.628+08:00,692.0,raw_data/PTZ_raw/G1.mp4,RF_raw/G1.rar,G1/frame_00008_20260401_134906_628.npz,35,same_recording
+G1_00009,G1,DJI Air 2S,4,G1,frames/G1_00009.jpg,9,2026-04-01T13:49:07.360+08:00,2026-04-01T13:49:06.831+08:00,529.0,raw_data/PTZ_raw/G1.mp4,RF_raw/G1.rar,G1/frame_00009_20260401_134906_831.npz,35,same_recording
