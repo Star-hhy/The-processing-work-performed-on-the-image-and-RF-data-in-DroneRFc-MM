@@ -2,9 +2,22 @@
 
 本仓库整理了 **5 种机型、8 段录制、2,799 对 RF 与 RGB 样本**。其中 2,588 对按时间戳匹配，211 对仅按场次补配。原始数据见 [ScienceDB](https://doi.org/10.57760/sciencedb.j00173.00094)。衍生数据按 [CC BY-SA 4.0](DATA_LICENSE.md) 分享，代码采用 [MIT](LICENSE)。
 
-## 使用方法
+| DJI Air 3 全帧图像 | 同一条记录的 RF 时频图 |
+| :---: | :---: |
+| <img src="frames/F1_00278.jpg" width="480" alt="夕阳下的 DJI Air 3，未裁剪的云台画面"> | <img src="spectra/F1_00278.png" width="300" alt="样本 F1_00278 的射频时频图"> |
 
-将仓库完整下载到本地并保持目录结构。解压后打开查看器即可浏览，预览无需运行 Python。
+示例 `F1_00278` 的图像时间比 RF 文件名时间早 16 ms。[查看 YOLO 标签](labels/F1_00278.txt) · [查看全部配对](annotations.csv)
+
+## 下载与浏览
+
+仓库包含处理后的图像、射频时频图、标注和脚本，数据约 3.2 GB。建议用 Git 下载完整目录。原始视频和复数 IQ 需从上方的 ScienceDB 链接获取。
+
+```sh
+git clone --depth 1 https://github.com/Star-hhy/The-processing-work-performed-on-the-image-and-RF-data-in-DroneRFc-MM.git DroneRFc-MM
+cd DroneRFc-MM
+```
+
+如需检查下载是否完整，可在仓库根目录运行 `python verify_dataset.py`（Python 3.10+，无第三方依赖）。程序按 [SHA-256 清单](data.sha256) 校验 8,611 个文件，包括图像、时频图、YOLO 标签、10 份 CSV、类别表和离线查看器。浏览数据无需 Python。
 
 双击 [index.html](index.html) 离线查看。画面保留 2048 × 1536 原始视野，JPEG 质量参数为 97，保留云台读数和日期。框是查看器叠加层，关掉“显示框”即可查看原图。整套文件没有裁剪图像，也没有把框画进训练图。
 
@@ -15,15 +28,15 @@
 | 表 | 行数 | 适用范围 |
 | --- | ---: | --- |
 | [annotations.csv](annotations.csv) | 2,799 | 每条原始 IQ 选一张有目标框的完整图像，含两个配对等级 |
-| [pairs_timestamp.csv](pairs_timestamp.csv) | 2,588 | 同场次按时间最近且能定位目标，含 236 个待复核框 |
-| [pairs_timestamp_auto.csv](pairs_timestamp_auto.csv) | 2,352 | 从上一表排除当前待复核项，可先跑通流程，仍为伪标注 |
+| [pairs_timestamp.csv](pairs_timestamp.csv) | 2,588 | 同场次按时间最近且能定位目标，含 236 个初筛标为 review 的框 |
+| [pairs_timestamp_auto.csv](pairs_timestamp_auto.csv) | 2,352 | 上一表中初筛标为 auto 的子集 |
 | [pairs_same_recording.csv](pairs_same_recording.csv) | 211 | 同场次补配，单独分析，不能据此判断同步融合效果 |
-| [review.csv](review.csv) | 276 | 需复核的 236 个时间配对框和 40 个补配框 |
+| [review.csv](review.csv) | 276 | 初筛标为 review 的 236 个时间配对框和 40 个补配框 |
 | [nearest.csv](nearest.csv) | 2,790 | 时间落在视频内的 IQ 对应的最近原帧，含 200 张未定位目标、2 张只有局部而被补配的原帧 |
 
 表间有重叠。每一行的 sample_id 表示一份原始 IQ。使用表中的 rgb_image 和 rf_image 相对路径，不要按文件顺序拼接，也不要直接把 frames 目录当成训练集。所有表中的时间按 UTC+08:00 保存。
 
-| 类别 ID | 机型 | 代码 | 时间配对 | 同场次补配 | 合计 | 待复核 |
+| 类别 ID | 机型 | 代码 | 时间配对 | 同场次补配 | 合计 | 初筛为 review |
 | ---: | --- | --- | ---: | ---: | ---: | ---: |
 | 0 | DJI Mavic 3 | A1 | 563 | 40 | 603 | 37 |
 | 1 | DJI Mini 2 SE | C1 | 450 | 42 | 492 | 91 |
@@ -41,8 +54,8 @@
 
 ## 框与 RF
 
-- 框以左上角为原点，x 向右、y 向下。x1、y1 包含，x2、y2 不包含。labels 目录按最终选用的图像文件名导出 YOLO 文本，每行依次为 target_id、归一化中心 x 和 y、宽和高。类别顺序见 classes.txt。标签也包含待复核项，使用前请按表筛选。
-- 这些框是本次生成的 AI 伪标注。利用上一版 280 张帧号一致的可见参考图的近似中心及估计宽高训练了只定位无人机的轻量模型，按多尺度候选生成初框，对预览进行 AI 目视筛查，用邻帧等信息修订部分误框。机型来自采集记录。没有人工逐张验收，也没有官方框精度保证。confidence 是候选定位得分，非正确概率，单独目视给框时留空。auto 仍可能有偏差，review 涵盖修订框、小目标、截断、模糊、疑似重影等情形。未定位不等于无无人机背景。
+- 框以左上角为原点，x 向右、y 向下。x1、y1 包含，x2、y2 不包含。labels 目录按最终选用的图像文件名导出 YOLO 文本，每行依次为 target_id、归一化中心 x 和 y、宽和高。类别顺序见 classes.txt。标签覆盖全部 2,799 对样本。
+- 这些框是本次生成的 AI 伪标注。利用上一版 280 张帧号一致的可见参考图的近似中心及估计宽高训练了只定位无人机的轻量模型，按多尺度候选生成初框，对预览进行 AI 目视筛查，用邻帧等信息修订部分误框。机型来自采集记录。整理者已对全部标注逐张目视检查。表中保留生成时的 auto 和 review 初筛标记，便于追溯。尚未使用独立标注量化框的定位精度。confidence 是候选定位得分，非正确概率，单独目视给框时留空。review 涵盖修订框、小目标、截断、模糊、疑似重影等情形。未定位不等于无无人机背景。
 - 原始视频和 IQ 压缩包需从 ScienceDB 另行获取。iq_archive 和 iq_member 可定位原始复数 IQ。spectra 下为从相应原始 IQ 重算的 512 × 512 灰度时频图。采样率 100 MS/s，每段 50 ms。采用 1024 点对称 Hamming 窗、无重叠，取 4,882 个完整窗，舍弃末 832 个采样点。线性功率按面积平均后在固定的 −50 到 30 dB 相对范围内转灰度，未做 dBm 标定。横轴向右为时间，纵轴从上到下为高频到低频。参数见 prepare_spectra.py。
 
 ## 论文实验注意事项
